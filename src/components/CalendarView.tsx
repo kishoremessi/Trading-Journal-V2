@@ -305,52 +305,82 @@ export function CalendarView({ dayPnls, trades = [] }: Props) {
           </button>
 
           {/* Prev month mini */}
-          <div className="w-16 shrink-0">
-            {prevMonth && (
-              <div>
-                <p className="text-[10px] text-center text-[#011c45]">{SHORT_MONTH[prevMonth.month]} {prevMonth.year}</p>
-                <p className="text-xs font-bold font-mono text-green-600 text-center">{formatPnl(prevMonth.totalPnl)}</p>
-              </div>
-            )}
-          </div>
+         <div className="w-16 shrink-0">
+  {prevMonth && (
+    <div>
+      <p className="text-[10px] text-center text-[#011c45]">
+        {SHORT_MONTH[prevMonth.month]} {prevMonth.year}
+      </p>
+
+      <p
+        className={`text-xs font-bold font-mono text-center ${
+          prevMonth.totalPnl >= 0 ? 'text-green-600' : 'text-red-600'
+        }`}
+      >
+        {formatPnl(prevMonth.totalPnl)}
+      </p>
+    </div>
+  )}
+</div>
 
           {/* Current month — compact single row */}
           <div className="flex-1 text-center">
-            <div className="flex items-center justify-center gap-2 flex-wrap">
-              <h2 className="text-sm font-bold text-[#012a7d]">
-                {MONTH_NAMES[currentMonth.month]} {currentMonth.year}
-              </h2>
-              <span className="font-bold font-mono text-green-600 text-[15px]">
-                {isProfit ? '↑' : '↓'} {fmtFull(currentMonth.totalPnl)}
-              </span>
-              <span className="font-mono font-semibold text-green-500 text-[13px]">
-                ({fmtPct(currentMonth.returnPct)})
-              </span>
-              <span className="text-[#00050d] font-bold text-[13px]">{currentMonth.winDays}W/{currentMonth.lossDays}L · {currentMonth.tradingDays}d · {lots}L</span>
-              {currentMonth.maxDrawdown > 0 && (
-                <span className="font-mono text-red-600 bg-red-50 border border-red-300 rounded px-1.5 py-0.5 text-[12px] font-extralight">
-                  DD {fmtFull(-currentMonth.maxDrawdown)} ({currentMonth.ddPct.toFixed(1)}%)
-                </span>
-              )}
-            </div>
-          </div>
+  <div className="flex items-center justify-center gap-2 flex-wrap">
+
+    <h2 className="text-sm font-bold text-[#012a7d]">
+      {MONTH_NAMES[currentMonth.month]} {currentMonth.year}
+    </h2>
+
+    <span className={`font-bold font-mono text-[11px] ${
+      currentMonth.totalPnl >= 0 ? 'text-green-600' : 'text-red-600'
+    }`}>
+      {currentMonth.totalPnl >= 0 ? "↑" : "↓"} {fmtFull(currentMonth.totalPnl)}
+    </span>
+
+    <span className={`font-mono font-semibold text-[13px] ${
+      currentMonth.returnPct >= 0 ? 'text-green-500' : 'text-red-500'
+    }`}>
+      ({fmtPct(currentMonth.returnPct)})
+    </span>
+
+    <span className="text-[#00050d] font-bold text-[13px]">
+      {currentMonth.winDays}W/{currentMonth.lossDays}L · {currentMonth.tradingDays}d · {lots}L
+    </span>
+
+    {currentMonth.maxDrawdown > 0 && (
+      <span className="font-mono text-red-600 bg-red-50 border border-red-300 rounded px-1.5 py-0.5 text-[12px] font-extralight">
+        DD {fmtFull(-currentMonth.maxDrawdown)} ({currentMonth.ddPct.toFixed(1)}%)
+      </span>
+    )}
+
+  </div>
+</div>
 
           {/* Next month mini */}
           <div className="w-16 shrink-0 text-right">
-            {nextMonth && (
-              <div>
-                <p className="text-[10px] text-center text-[#011740]">{SHORT_MONTH[nextMonth.month]} {nextMonth.year}</p>
-                <p className="text-xs font-bold font-mono text-red-500 text-center">{formatPnl(nextMonth.totalPnl)}</p>
-              </div>
-            )}
-          </div>
+  {nextMonth && (
+    <div>
+      <p className="text-[10px] text-center text-[#011740]">
+        {SHORT_MONTH[nextMonth.month]} {nextMonth.year}
+      </p>
+
+      <p
+        className={`text-xs font-bold font-mono text-center ${
+          nextMonth.totalPnl >= 0 ? 'text-green-600' : 'text-red-600'
+        }`}
+      >
+        {formatPnl(nextMonth.totalPnl)}
+      </p>
+    </div>
+  )}
+</div>
 
           <button onClick={() => setMonthIdx(i => Math.min(months.length-1, i+1))} disabled={monthIdx === months.length-1} data-testid="button-next-month"
             className="p-1 rounded-lg hover:bg-gray-100 disabled:opacity-30 transition-colors shrink-0">
             <ChevronRight className="w-4 h-4" />
           </button>
           <button onClick={handleSaveImage} disabled={saving} data-testid="button-save-image"
-            className="flex items-center gap-1 text-[10px] bg-blue-50 text-blue-600 border border-blue-200 rounded-lg px-2 py-1 hover:bg-blue-100 disabled:opacity-50 transition-colors shrink-0">
+            className="flex items-center gap-1 text-[10px] bg-purple-50 text-purple-600 border border-purple-200 rounded-lg px-2 py-1 hover:bg-blue-100 disabled:opacity-50 transition-colors shrink-0">
             <Download className="w-3 h-3" />
             {saving ? '…' : 'Save'}
           </button>
@@ -359,7 +389,7 @@ export function CalendarView({ dayPnls, trades = [] }: Props) {
         {/* Day headers */}
         <div className="grid grid-cols-5 gap-1">
           {DAY_LABELS.map(d => (
-            <div key={d} className="text-center text-[10px] font-semibold text-gray-400 py-1 uppercase tracking-wide">{d}</div>
+            <div key={d} className="text-center text-[10px] font-semibold text-black-400 py-1 uppercase tracking-wide">{d}</div>
           ))}
         </div>
 
@@ -411,7 +441,7 @@ export function CalendarView({ dayPnls, trades = [] }: Props) {
                         </div>
                         {/* Tax — bottom left */}
                         {tax !== undefined && tax !== 0 && (
-                          <div className="font-mono self-start text-[#043287] text-[12px] font-extralight">
+                          <div className="font-mono self-start text-[#043287] text-[10px] font-extralight">
                             tax {fmtTax(tax)}
                           </div>
                         )}
@@ -424,13 +454,47 @@ export function CalendarView({ dayPnls, trades = [] }: Props) {
           ))}
         </div>
 
-        {/* Legend */}
-        <div className="flex items-center gap-4 justify-end pt-1">
-          <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-sm bg-green-100 border border-gray-200" /><span className="text-[10px] text-gray-400">Profit</span></div>
-          <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-sm bg-red-100 border border-gray-200" /><span className="text-[10px] text-gray-400">Loss</span></div>
-          <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-sm bg-orange-100 border border-gray-200" /><span className="text-[10px] text-gray-400">Heavy Loss (&gt;5%)</span></div>
-          <span className="text-[10px] text-gray-400 italic">Click day for details</span>
-        </div>
+        {/* Monthly Tax + Legend */}
+<div className="flex items-center justify-between pt-2 border-t border-gray-100 mt-2">
+
+{/* Monthly Tax */}
+<div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-2 py-1 shadow-sm">
+  <span className="text-xs font-normal text-gray-600">
+    Monthly Tax:
+  </span>
+  <span className="text-sm font-bold font-mono text-[#043287]">
+    ₹{(
+      (monthDayMap.get(`${currentMonth.year}-${currentMonth.month}`) || [])
+        .reduce((sum, day) => sum + Math.abs(day.tax || 0), 0)
+    ).toLocaleString('en-IN')}
+  </span>
+</div>
+
+  {/* Legend */}
+  <div className="flex items-center gap-4">
+    <div className="flex items-center gap-1.5">
+      <div className="w-3 h-3 rounded-sm bg-green-300 border border-gray-200" />
+      <span className="text-[10px] text-blackray-400">Profit</span>
+    </div>
+
+    <div className="flex items-center gap-1.5">
+      <div className="w-3 h-3 rounded-sm bg-red-300 border border-gray-200" />
+      <span className="text-[10px] text-black-400">Loss</span>
+    </div>
+
+    <div className="flex items-center gap-1.5">
+      <div className="w-3 h-3 rounded-sm bg-orange-300 border border-gray-200" />
+      <span className="text-[10px] text-black-400">
+        Heavy Loss (&gt;5%)
+      </span>
+    </div>
+
+    <span className="text-[10px] text-gray-400 italic">
+      Click day for details
+    </span>
+  </div>
+
+</div>
 
         {/* Month strip — inside the calendar card */}
         <div className="border-t border-gray-100 pt-3 mt-2">
@@ -452,10 +516,10 @@ export function CalendarView({ dayPnls, trades = [] }: Props) {
       {monthSegs.length > 0 && (
         <div className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm">
           <div className="flex items-center gap-2 mb-3">
-            <h3 className="text-sm font-semibold text-gray-900">
+            <h3 className="text-sm font-semibold text-black-600">
               {MONTH_NAMES[currentMonth.month]} — Segment Performance
             </h3>
-            <span className="text-xs text-gray-400">Best → Worst</span>
+            <span className="text-xs text-gray-600">Best → Worst</span>
           </div>
           <CompactSegmentTable segs={monthSegs} />
         </div>

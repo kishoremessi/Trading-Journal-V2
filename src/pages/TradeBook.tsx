@@ -321,17 +321,19 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
           <div className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center">
             <BookOpen className="w-4 h-4 text-blue-500" />
           </div>
-          <div>
-            <h2 className="text-sm font-semibold text-gray-800">Trade Book</h2>
-            <p className="text-[11px] text-gray-500">
-              All trades saved to trades.xlsx
-            </p>
-          </div>
+         <div>
+  <h2 className="text-lg font-bold text-gray-800">
+    Trading Journal
+  </h2>
+  <p className="text-xs text-emerald-600 font-semibold">
+    Discipline • Consistency • Growth
+  </p>
+</div>
         </div>
         <a
           href="/api/trades/download"
           download="trades.xlsx"
-          className="flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-700 border border-blue-200 rounded-lg px-3 py-1.5 hover:bg-blue-50 transition-all"
+          className="flex items-center gap-1.5 text-xs text-white bg-gradient-to-r from-green-700 to-emerald-500 hover:from-green-600 hover:to-emerald-400 rounded-xl px-3 py-1.5 transition-all duration-300 hover:scale-[1.02] shadow-lg shadow-emerald-500/25"
           title="Download trades.xlsx"
         >
           <Download className="w-3.5 h-3.5" />
@@ -345,7 +347,7 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
           onSubmit={editingId !== null ? handleUpdate : handleSubmit}
           className="lg:col-span-3 bg-white border border-gray-200 rounded-xl p-5 space-y-4 shadow-sm"
         >
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+          <p className="text-[10px] font-bold text-green-500 uppercase tracking-widest">
             {editingId !== null ? "Edit Entry" : "New Entry"}
           </p>
 
@@ -368,7 +370,7 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
               <label className={labelCls}>
                 Segment
                 {form.segment && (
-                  <span className="ml-2 text-blue-500 normal-case font-normal">
+                  <span className="ml-2 text-green-500 normal-case font-normal">
                     {lotSize} units/lot
                   </span>
                 )}
@@ -392,7 +394,7 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
               <label className={labelCls}>
                 Lots
                 {lots > 0 && (
-                  <span className="ml-2 text-gray-400 normal-case font-normal">
+                  <span className="ml-2 text-green-500 normal-case font-normal">
                     = {actualQty} units
                   </span>
                 )}
@@ -410,20 +412,6 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
               />
             </div>
 
-            {/* Tax */}
-            <div>
-              <label className={labelCls}>Tax (₹)</label>
-              <input
-                type="number"
-                name="tax"
-                value={form.tax}
-                onChange={handleChange}
-                placeholder="e.g. 150"
-                min="0"
-                step="0.01"
-                className={inputCls}
-              />
-            </div>
 
             {/* Buy */}
             <div>
@@ -455,6 +443,21 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
               />
             </div>
 
+            {/* Tax */}
+            <div>
+              <label className={labelCls}>Tax (₹)</label>
+              <input
+                type="number"
+                name="tax"
+                value={form.tax}
+                onChange={handleChange}
+                placeholder="e.g. 150"
+                min="0"
+                step="0.01"
+                className={inputCls}
+              />
+            </div>
+            
             {/* Rule */}
             <div className="col-span-2">
               <label className={labelCls}>Rule Followed?</label>
@@ -539,7 +542,7 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
             <button
               type="submit"
               disabled={submitting || !form.date || !form.segment || !lots}
-              className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-lg py-2.5 text-sm font-semibold disabled:opacity-40 transition-all"
+              className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 hover:to-green-400 text-white rounded-xl py-2.5 text-sm font-semibold disabled:opacity-40 transition-all duration-300 hover:scale-[1.02] shadow-lg shadow-green-500/20"
             >
               {submitting ? (
                 <>
@@ -574,7 +577,7 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
         {/* ── Recent Trades ── */}
         <div className="lg:col-span-2 bg-white border border-gray-200 rounded-xl p-5 flex flex-col min-h-64 shadow-sm">
           <div className="flex items-center justify-between mb-4">
-            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+            <p className="text-[10px] font-bold text-green-500 uppercase tracking-widest">
               Recent Trades
             </p>
             <button
@@ -627,11 +630,11 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="font-semibold text-gray-800">
+                        <span className="font-semibold text-BLACK-800">
                           {t.date}
                         </span>
                         <span className="mx-1.5 text-gray-300">·</span>
-                        <span className="text-blue-600 font-medium">
+                        <span className="text-purple-700 font-semibold">
                           {t.segment}
                         </span>
                       </div>
@@ -711,8 +714,8 @@ export default function TradeBook({ onTradeSaved }: TradeBookProps) {
                       <span
                         className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium border ${
                           String(t.ruleFollowed).toLowerCase() === "yes"
-                            ? "bg-blue-50 text-blue-700 border-blue-200"
-                            : "bg-gray-50 text-gray-500 border-gray-200"
+                            ? "bg-blue-50 text-green-800 border-blue-200"
+                            : "bg-gray-50 text-gray-800 border-gray-200"
                         }`}
                       >
                         {String(t.ruleFollowed).toLowerCase() === "yes" ? (

@@ -97,7 +97,7 @@ function ExpectancyBanner({ stats, year, month, filteredTrades }: {
           <span className="text-xs text-gray-400 border border-gray-200 rounded-full px-2 py-0.5">{periodLabel}</span>
         </div>
       </div>
-      <div className="flex flex-wrap gap-5 mt-4 pt-3 border-t border-black/5">
+      <div className="flex flex-wrap justify-between gap-5 mt-4 pt-3 border-t border-black/5 text-center">
         {[
           { label: 'Expectancy/Trade', val: formatPnl(stats.expectancy), color: stats.expectancy >= 0 ? 'text-green-600' : 'text-red-500' },
           { label: 'Total Trades', val: String(stats.totalTrades), color: 'text-gray-800' },
@@ -214,14 +214,15 @@ function EquityCurve({ trades }: { trades: Trade[] }) {
 
   const EquityTooltip = ({ active, payload }: { active?: boolean; payload?: Array<{ value: number; payload: { tradeNum: number; name: string; peak: number } }> }) => {
     if (!active || !payload?.length) return null;
-    const v    = payload[0].value;
+    const v = payload[0].payload.equity;
     const peak = payload[0].payload.peak;
     const dd   = peak > 0 ? ((peak - v) / peak) * 100 : 0;
     return (
       <div className="bg-white border border-gray-200 rounded-xl p-3 shadow-lg text-xs space-y-0.5">
         <p className="text-gray-400">Trade #{payload[0].payload.tradeNum} · {payload[0].payload.name}</p>
         <p className={`text-sm font-bold font-mono ${v >= 0 ? 'text-green-600' : 'text-red-500'}`}>
-          {v >= 0 ? '+' : ''}₹{Math.abs(v).toLocaleString('en-IN')}
+        {v > 0 ? '+' : v < 0 ? '-' : ''}
+₹{Math.abs(v).toLocaleString('en-IN')}
         </p>
         {dd > 0.5 && <p className="text-orange-500 font-mono">DD −{dd.toFixed(1)}% from peak</p>}
       </div>
